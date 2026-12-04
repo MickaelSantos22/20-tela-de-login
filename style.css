@@ -1,0 +1,264 @@
+/* =========================
+   RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =========================
+   VARIÁVEIS
+========================= */
+
+:root {
+    --button-gradient: linear-gradient(to right, #ec5d2f, #f5ab32);
+    --body-gradient: linear-gradient(to bottom right, #6e133c, #e32448);
+    --yellow: #f4aa33;
+}
+
+/* =========================
+   BODY
+========================= */
+
+body {
+    min-height: 100vh;
+    background: var(--body-gradient);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* =========================
+   CARD
+========================= */
+
+.card {
+    position: relative;
+    overflow: hidden;
+
+    width: 100%;
+    max-width: 450px;
+    height: 550px;
+
+    border-radius: 12px;
+    background: var(--body-gradient);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, .4);
+}
+
+/* =========================
+   TELAS
+========================= */
+
+.welcome,
+.login {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 40px 35px;
+
+    transition: transform .6s ease;
+}
+
+/* Welcome aparece primeiro */
+
+.welcome {
+    transform: translateY(0);
+}
+
+/* Login começa escondido */
+
+.login {
+    transform: translateY(100%);
+}
+
+/* =========================
+   ANIMAÇÃO
+========================= */
+
+#toggle:checked + .card .welcome {
+    transform: translateY(-100%);
+}
+
+#toggle:checked + .card .login {
+    transform: translateY(0);
+}
+
+/* =========================
+   TÍTULOS
+========================= */
+
+h1 {
+    color: var(--yellow);
+    margin-bottom: 25px;
+}
+
+/* =========================
+   LOGO
+========================= */
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin-bottom: 35px;
+}
+
+.logo img {
+    width: 130px;
+}
+
+.logo h2 {
+    color: var(--yellow);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+
+    margin-top: 12px;
+}
+
+.logo p {
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 14px;
+
+    margin-top: 8px;
+}
+
+/* =========================
+   BOTÕES
+========================= */
+
+.btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+    color: white;
+    background: var(--button-gradient);
+    border: 1px solid white;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: scale(.97);
+}
+
+.back-btn {
+    margin-top: 20px;
+    color: white;
+    cursor: pointer;
+}
+.buttons {
+    width: 70%;
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.buttons button,
+.login button {
+    padding: 12px;
+
+    border: 1px solid white;
+    border-radius: 30px;
+
+    background: var(--button-gradient);
+
+    color: white;
+    cursor: pointer;
+
+    transition: .3s ease;
+}
+
+.buttons button:hover,
+.login button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0,0,0,.35);
+}
+
+.buttons button:active,
+.login button:active {
+    transform: scale(.97);
+}
+
+/* =========================
+   FORMULÁRIO
+========================= */
+
+.login form {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.input-box {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-box label {
+    display: none;
+}
+
+.input-box input {
+    padding: 12px;
+    border-radius: 30px;
+    border: none;
+    outline: none;
+}
+
+/* =========================
+   LINKS SOCIAIS
+========================= */
+
+.social-links {
+    margin-top: auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    color: white;
+}
+
+.social-links p {
+    margin-bottom: 15px;
+}
+
+.icons {
+    display: flex;
+    gap: 20px;
+}
+
+.icons img {
+    width: 26px;
+}
+
+/* =========================
+   LINKS LOGIN
+========================= */
+
+.login a,
+.login p {
+    color: white;
+    text-decoration: none;
+    margin-top: 15px;
+}
