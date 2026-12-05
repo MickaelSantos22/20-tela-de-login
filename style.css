@@ -131,32 +131,6 @@ h1 {
 
 /* Botões */
 
-.btn {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 12px;
-    color: white;
-    background: var(--button-gradient);
-    border: 1px solid white;
-    border-radius: 30px;
-    cursor: pointer;
-    transition: .3s ease;
-}
-
-.btn:hover {
-    transform: translateY(-2px);
-}
-
-.btn:active {
-    transform: scale(.97);
-}
-
-.back-btn {
-    margin-top: 20px;
-    color: white;
-    cursor: pointer;
-}
 .buttons {
     width: 70%;
 
@@ -165,30 +139,59 @@ h1 {
     gap: 15px;
 }
 
+.btn,
 .buttons button,
 .login button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
     padding: 12px;
 
-    border: 1px solid white;
+    border: 1px solid var(--white);
     border-radius: 30px;
 
     background: var(--button-gradient);
+    color: var(--white);
 
-    color: white;
+    font-size: 15px;
+    font-weight: bold;
+
     cursor: pointer;
 
     transition: .3s ease;
 }
 
+.btn:hover,
 .buttons button:hover,
 .login button:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 20px rgba(0,0,0,.35);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, .35);
 }
 
+.btn:active,
 .buttons button:active,
 .login button:active {
     transform: scale(.97);
+}
+
+/* =========================
+   BOTÃO VOLTAR
+========================= */
+
+.back-btn {
+    align-self: flex-start;
+
+    margin-bottom: 20px;
+
+    color: var(--white);
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+.back-btn:hover {
+    color: var(--yellow);
 }
 
 /* =========================
@@ -197,7 +200,6 @@ h1 {
 
 .login form {
     width: 100%;
-
     display: flex;
     flex-direction: column;
     gap: 15px;
@@ -206,7 +208,10 @@ h1 {
 .input-box {
     display: flex;
     flex-direction: column;
+    gap: 6px;
 }
+
+/* Labels acessíveis */
 
 .input-box label {
     display: none;
