@@ -1,7 +1,3 @@
-/* =========================
-   RESET
-========================= */
-
 * {
     margin: 0;
     padding: 0;
@@ -9,107 +5,109 @@
     font-family: Arial, Helvetica, sans-serif;
 }
 
-/* =========================
-   VARIÁVEIS
-========================= */
-
 :root {
     --button-gradient: linear-gradient(to right, #ec5d2f, #f5ab32);
     --body-gradient: linear-gradient(to bottom right, #6e133c, #e32448);
     --yellow: #f4aa33;
+    --white: #ffffff;
+    --black: #171014;
 }
-
-/* =========================
-   BODY
-========================= */
 
 body {
     min-height: 100vh;
+    padding: 20px;
     background: var(--body-gradient);
-
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-/* =========================
-   CARD
-========================= */
+.toggle-control {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+.toggle-control:focus-visible + .card {
+    outline: 2px solid var(--white);
+    outline-offset: 5px;
+}
+
 
 .card {
     position: relative;
     overflow: hidden;
-
     width: 100%;
     max-width: 450px;
     height: 550px;
-
-    border-radius: 12px;
+    border-radius: 16px;
     background: var(--body-gradient);
     box-shadow: 0 30px 60px rgba(0, 0, 0, .4);
 }
 
-/* =========================
-   TELAS
-========================= */
+/* Telas */
 
 .welcome,
 .login {
     position: absolute;
     inset: 0;
-
     display: flex;
     flex-direction: column;
     align-items: center;
-
-    padding: 40px 35px;
-
+    padding:35px;
     transition: transform .6s ease;
 }
 
-/* Welcome aparece primeiro */
+/* Tela inicial */
 
 .welcome {
     transform: translateY(0);
 }
 
-/* Login começa escondido */
+/* Tela de login */
 
 .login {
     transform: translateY(100%);
+    pointer-events: none;
 }
 
-/* =========================
-   ANIMAÇÃO
-========================= */
+/* Animação */
 
 #toggle:checked + .card .welcome {
     transform: translateY(-100%);
+    pointer-events: none;
 }
 
 #toggle:checked + .card .login {
     transform: translateY(0);
+    pointer-events: none;
 }
 
-/* =========================
-   TÍTULOS
-========================= */
+/* Titulos */
 
 h1 {
     color: var(--yellow);
     margin-bottom: 25px;
+    font-size: 28px;
 }
 
-/* =========================
-   LOGO
-========================= */
+/* Logo */
 
 .logo {
     display: flex;
     flex-direction: column;
     align-items: center;
+    margin-bottom: 30px;
+}
 
-    margin-bottom: 35px;
+.logo h2 {
+    color: var(--yellow);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 12px;
 }
 
 .logo img {
@@ -120,22 +118,18 @@ h1 {
     color: var(--yellow);
     text-transform: uppercase;
     letter-spacing: 2px;
-
     margin-top: 12px;
 }
 
 .logo p {
-    color: white;
+    color: var(--white);
     text-transform: uppercase;
     letter-spacing: 2px;
     font-size: 14px;
-
     margin-top: 8px;
 }
 
-/* =========================
-   BOTÕES
-========================= */
+/* Botões */
 
 .btn {
     display: flex;
