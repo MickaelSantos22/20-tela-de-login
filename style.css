@@ -260,7 +260,6 @@ h1 {
 .login > p {
     color: var(--white);
     text-decoration: none;
-
     font-size: 13px;
     margin-top: 15px;
 }
@@ -273,4 +272,48 @@ h1 {
 .login > p a {
     color: var(--yellow);
     text-decoration: none;
+}
+
+/* Responsividade */
+
+@media (max-width: 480px) {
+    
+    .card {
+        height: 530px;
+        border-radius: 14px;
+    }
+
+    .welcome,
+    .login {
+        padding: 30px 24px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .logo img {
+        width: 100px;
+    }
+
+    .buttons {
+        width: 85%;
+    }
+}
+
+@media (max-width: 350px) {
+
+    .welcome,
+    .login {
+        padding: 25px 18px;
+    }
+
+    .logo h2 {
+        font-size: 18px;
+    }
+
+    .social-links p {
+        font-size: 12px;
+    }
+
 }
